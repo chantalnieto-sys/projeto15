@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador de Tokens</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101827, #263b5b); color: #f8fafc;
+    }
+    .app {
+      width: min(100%, 520px); padding: 32px; border-radius: 22px;
+      background: #ffffff; color: #172033; box-shadow: 0 18px 55px #0005;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .intro { margin: 0 0 26px; color: #64748b; line-height: 1.5; }
+    label { display: block; margin: 17px 0 7px; font-weight: 700; }
+    input {
+      width: 100%; padding: 13px 14px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 17px; outline: none;
+    }
+    input:focus { border-color: #4169e1; box-shadow: 0 0 0 3px #4169e122; }
+    .results {
+      margin-top: 24px; padding: 18px; border-radius: 14px;
+      background: #eef3ff; display: grid; gap: 13px;
+    }
+    .result { display: flex; justify-content: space-between; gap: 12px; }
+    .result strong { font-size: 19px; color: #2448a5; }
+    .total {
+      border-top: 1px solid #cbd7f4; padding-top: 13px;
+      font-size: 18px; font-weight: 700;
+    }
+    .total strong { font-size: 24px; color: #173c9a; }
+    button {
+      width: 100%; margin-top: 20px; padding: 13px; border: 0;
+      border-radius: 10px; background: #315bd6; color: white;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    button:hover { background: #2448b5; }
+    .note { margin: 16px 0 0; font-size: 12px; color: #64748b; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Contador de Tokens</h1>
+    <p class="intro">Informe a quantidade de tokens de entrada e de saída para calcular o total.</p>
+
+    <label for="entrada">Tokens de entrada</label>
+    <input id="entrada" type="number" min="0" step="1" value="0">
+
+    <label for="saida">Tokens de saída</label>
+    <input id="saida" type="number" min="0" step="1" value="0">
+
+    <section class="results" aria-live="polite">
+      <div class="result"><span>Tokens de entrada:</span><strong id="resEntrada">0</strong></div>
+      <div class="result"><span>Tokens de saída:</span><strong id="resSaida">0</strong></div>
+      <div class="result total"><span>Total de tokens:</span><strong id="total">0</strong></div>
+    </section>
+
+    <button id="limpar" type="button">Zerar valores</button>
+    <p class="note">Este app calcula a soma dos valores informados. Para obter os números automaticamente, é necessário conectar o código à API que gera a resposta.</p>
+  </main>
+
+  <script>
+    const entrada = document.getElementById('entrada');
+    const saida = document.getElementById('saida');
+
+    function atualizar() {
+      const input = Math.max(0, Math.floor(Number(entrada.value) || 0));
+      const output = Math.max(0, Math.floor(Number(saida.value) || 0));
+      document.getElementById('resEntrada').textContent = input.toLocaleString('pt-BR');
+      document.getElementById('resSaida').textContent = output.toLocaleString('pt-BR');
+      document.getElementById('total').textContent = (input + output).toLocaleString('pt-BR');
+    }
+
+    entrada.addEventListener('input', atualizar);
+    saida.addEventListener('input', atualizar);
+    document.getElementById('limpar').addEventListener('click', () => {
+      entrada.value = 0;
+      saida.value = 0;
+      atualizar();
+    });
+    atualizar();
+  </script>
+</body>
+</html>
